@@ -1,0 +1,40 @@
+server:
+  port: 6688
+
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://106.54.41.143:3306/wx?userUnicode=true&useSSL=false&characterEncoding=utf8
+    password: 199923gp
+    username: root
+    hikari:
+      pool-name: DateHikariCP
+      minimum-idle: 10
+      idle-timeout: 180000
+      maximum-pool-size: 10
+      auto-commit: true
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+mybatis-plus:
+  global-config:
+    db-column-underline: true
+    field-strategy: 2
+    refresh-mapper: true
+    db-config:
+      id-type: ASSIGN_ID
+  typeAliasesPackage: com.gp.entity
+  configuration:
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    check-config-location: false
+  mapper-locations: classpath:mapper/*.xml
+
+gp:
+  minio:
+    endpointUrl: http://106.54.41.143:9000
+    accessKey: NEvBlLiLXEOH0vTn
+    secreKey: 1qlHhMKT56Dbf7PjNk4I6cm7On3lOHDx
+    bucketName: spotify

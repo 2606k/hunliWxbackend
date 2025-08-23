@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师节快乐 - 创新不止步 成长更幸福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: auto;
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.3);
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 182, 193, 0.5);
+            margin: 20px 0;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #ff69b4 0%, #87ceeb 50%, #98fb98 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .teacher-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            display: block;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.1); }
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .header-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 30px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .quote-section {
+            margin-bottom: 25px;
+        }
+
+        .quote-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            font-style: italic;
+            text-shadow: 0 0 5px rgba(255, 105, 180, 0.3);
+        }
+
+        .quote-author {
+            font-size: 14px;
+            color: #888;
+            text-align: right;
+            font-family: 'Courier New', monospace;
+        }
+
+        .image-section {
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .teacher-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #ff69b4 0%, #87ceeb 50%, #98fb98 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+            position: relative;
+            border: 3px solid rgba(255, 105, 180, 0.8);
+            overflow: visible;
+        }
+
+        /* 超级可爱跳动机器人 */
+        .teacher-image .robot {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer !important;
+            transition: all 0.3s ease;
+            animation: robotBounce 2s ease-in-out infinite;
+            z-index: 10;
+        }
+        
+        .teacher-image .robot-body {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a90e2, #7b68ee);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            animation: robotGlow 3s ease-in-out infinite;
+        }
+        
+        .teacher-image .robot-head {
+            position: relative;
+            width: 60px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            border-radius: 15px 15px 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .teacher-image .robot-emoji {
+            font-size: 24px;
+            text-shadow: 0 0 8px rgba(255,255,255,0.8);
+            animation: robotSmile 4s ease-in-out infinite;
+        }
+        
+        .teacher-image .eye {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
+            animation: eyeBlink 2s ease-in-out infinite;
+        }
+        
+        .teacher-image .eye.left { top: 12px; left: 12px; }
+        .teacher-image .eye.right { top: 12px; right: 12px; }
+        
+        .teacher-image .antenna {
+            position: absolute;
+            width: 3px;
+            height: 15px;
+            background: linear-gradient(to top, #ff69b4, #87ceeb);
+            border-radius: 3px;
+            animation: antennaGlow 2s ease-in-out infinite;
+        }
+        
+        .teacher-image .antenna.left { top: -12px; left: 15px; transform: rotate(-15deg); }
+        .teacher-image .antenna.right { top: -12px; right: 15px; transform: rotate(15deg); }
+        
+        .teacher-image .arm {
+            position: absolute;
+            width: 8px;
+            height: 25px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            border-radius: 4px;
+            animation: armWave 1.5s ease-in-out infinite;
+        }
+        
+        .teacher-image .arm.left { 
+            left: -8px; 
+            top: 20px; 
+            transform-origin: top center;
+            animation-delay: 0s;
+        }
+        
+        .teacher-image .arm.right { 
+            right: -8px; 
+            top: 20px; 
+            transform-origin: top center;
+            animation-delay: 0.75s;
+        }
+        
+        /* 对话气泡 - 重新设计确保可见 */
+        .teacher-image .speech-bubble {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            border: 3px solid #ff69b4;
+            border-radius: 20px;
+            padding: 12px 18px;
+            font-size: 14px;
+            color: #333;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 9999;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+            font-weight: bold;
+            min-width: 140px;
+            text-align: center;
+            pointer-events: none;
+        }
+        
+        .teacher-image .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 12px solid #ff69b4;
+        }
+        
+        .teacher-image .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 12px solid #ffffff;
+        }
+        
+        .teacher-image .sparkle {
+            position: absolute;
+            font-size: 12px;
+            color: #ffd700;
+            animation: sparkleFloat 2s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        .teacher-image .sparkle.s1 { top: 10px; left: 10px; animation-delay: 0s; }
+        .teacher-image .sparkle.s2 { top: 15px; right: 15px; animation-delay: 0.5s; }
+        .teacher-image .sparkle.s3 { bottom: 10px; left: 15px; animation-delay: 1s; }
+        .teacher-image .sparkle.s4 { bottom: 15px; right: 10px; animation-delay: 1.5s; }
+
+        @keyframes robotBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+        
+        @keyframes robotGlow {
+            0%, 100% { box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4); }
+            50% { box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6); }
+        }
+        
+        @keyframes robotSmile {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-2deg); }
+            50% { transform: scale(1.05) rotate(0deg); }
+            75% { transform: scale(1.1) rotate(2deg); }
+        }
+        
+        @keyframes eyeBlink {
+            0%, 90%, 100% { opacity: 1; transform: scale(1); }
+            95% { opacity: 0.3; transform: scale(0.8); }
+        }
+        
+        @keyframes antennaGlow {
+            0%, 100% { opacity: 0.7; box-shadow: 0 0 5px rgba(255, 105, 180, 0.5); }
+            50% { opacity: 1; box-shadow: 0 0 15px rgba(255, 105, 180, 0.8); }
+        }
+        
+        @keyframes armWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+        
+        @keyframes sparkleFloat {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+            50% { opacity: 1; transform: translateY(-10px) scale(1); }
+        }
+        
+        .teacher-image .robot:hover {
+            transform: scale(1.1) !important;
+            animation-play-state: paused;
+        }
+        
+        .teacher-image .robot:active {
+            transform: scale(0.95) !important;
+        }
+
+        .message-section {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.2) 0%, rgba(173, 216, 230, 0.2) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid #ff69b4;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-title {
+            font-size: 22px;
+            color: #ff69b4;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 105, 180, 0.3);
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        .message-content {
+            position: relative;
+            min-height: 250px;
+            padding: 20px 0;
+            perspective: 1000px;
+            overflow: hidden;
+        }
+
+        .hologram-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .hologram-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            line-height: 1.8;
+            color: transparent;
+            background: linear-gradient(45deg, #ff69b4, #87ceeb, #98fb98, #ffd700, #ff69b4);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: rainbowText 3s ease-in-out infinite, textBounce 4s ease-in-out infinite;
+            opacity: 0;
+            transform: translateY(20px);
+            filter: blur(0px);
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+        }
+
+        .hologram-text.active {
+            opacity: 1;
+            animation: rainbowText 3s ease-in-out infinite, textBounce 4s ease-in-out infinite, textAppear 2s ease-out;
+        }
+
+        .hologram-text:nth-child(1) { 
+            top: 0;
+            animation-delay: 0s;
+            z-index: 4;
+        }
+        .hologram-text:nth-child(2) { 
+            top: 60px;
+            animation-delay: 0.5s;
+            z-index: 3;
+        }
+        .hologram-text:nth-child(3) { 
+            top: 120px;
+            animation-delay: 1s;
+            z-index: 2;
+        }
+        .hologram-text:nth-child(4) { 
+            top: 180px;
+            animation-delay: 1.5s;
+            z-index: 1;
+        }
+
+        @keyframes rainbowText {
+            0%, 100% { 
+                background-position: 0% 50%;
+                text-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+            }
+            25% { 
+                background-position: 100% 50%;
+                text-shadow: 0 0 5px rgba(135, 206, 235, 0.5);
+            }
+            50% { 
+                background-position: 100% 100%;
+                text-shadow: 0 0 5px rgba(152, 251, 152, 0.5);
+            }
+            75% { 
+                background-position: 0% 100%;
+                text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            }
+        }
+
+        @keyframes textBounce {
+            0%, 100% { 
+                transform: translateY(0px);
+            }
+            50% { 
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes textAppear {
+            0% { 
+                opacity: 0;
+                transform: translateY(20px) scale(0.8);
+                filter: blur(5px);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+
+        .footer-section {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3) 0%, rgba(173, 216, 230, 0.3) 100%);
+            padding: 25px 20px;
+            text-align: center;
+            border-top: 3px solid rgba(255, 105, 180, 0.5);
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .school-info {
+            font-size: 14px;
+            color: #ff69b4;
+            margin-bottom: 8px;
+            font-family: 'Microsoft YaHei', sans-serif;
+            text-shadow: 0 0 3px rgba(255, 105, 180, 0.3);
+        }
+
+        .theme-text {
+            font-size: 12px;
+            color: #888;
+            font-style: italic;
+            font-family: 'Courier New', monospace;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.8;
+            animation: techFloat 4s ease-in-out infinite;
+            text-shadow: 0 0 5px currentColor;
+        }
+
+        .decoration:nth-child(1) {
+            top: 20px;
+            left: 20px;
+            animation-delay: 0s;
+            color: #ff69b4;
+        }
+
+        .decoration:nth-child(2) {
+            top: 40px;
+            right: 30px;
+            animation-delay: 1s;
+            color: #87ceeb;
+        }
+
+        .decoration:nth-child(3) {
+            bottom: 30px;
+            left: 25px;
+            animation-delay: 2s;
+            color: #98fb98;
+        }
+
+        .decoration:nth-child(4) {
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 1.5s;
+            color: #ffd700;
+        }
+
+        @keyframes techFloat {
+            0%, 100% { opacity: 0.8; transform: translateY(0px) rotate(0deg); }
+            50% { opacity: 1; transform: translateY(-8px) rotate(180deg); }
+        }
+
+        .heart-beat {
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @media (max-width: 480px) {
+            .card-container {
+                margin: 10px;
+            }
+            
+            .header-title {
+                font-size: 24px;
+            }
+            
+            .quote-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <!-- 装饰元素 -->
+        <div class="decoration">🤖</div>
+        <div class="decoration">💻</div>
+        <div class="decoration">⚡</div>
+        <div class="decoration">🌟</div>
+        
+        <!-- 卡片头部 -->
+        <div class="card-header">
+            <div class="header-content">
+                <span class="teacher-icon">👩‍🏫</span>
+                <h1 class="header-title">教师节快乐</h1>
+                <p class="header-subtitle">创新不止步 成长更幸福</p>
+            </div>
+        </div>
+
+        <!-- 卡片主体 -->
+        <div class="card-body">
+            <!-- 引言 -->
+            <div class="quote-section">
+                <p class="quote-text">
+                    "老师.您像阳光雨露滋养小苗苗"
+                </p>
+                <p class="quote-text">
+                    "祝您节日快乐"
+                </p>
+                <p class="quote-author">—— 张亦橙</p>
+            </div>
+
+            <!-- 超级可爱跳动机器人 -->
+            <div class="image-section">
+                <div class="teacher-image heart-beat">
+                    <div class="robot">
+                        <div class="robot-body">
+                            <div class="robot-head">
+                                <span class="eye left"></span>
+                                <span class="eye right"></span>
+                                <span class="antenna left"></span>
+                                <span class="antenna right"></span>
+                            </div>
+                            <span class="arm left"></span>
+                            <span class="arm right"></span>
+                        </div>
+                        <span class="sparkle s1">✨</span>
+                        <span class="sparkle s2">⭐</span>
+                        <span class="sparkle s3">💫</span>
+                        <span class="sparkle s4">🌟</span>
+                        <div class="speech-bubble">点击我互动吧！</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 祝福信息 -->
+            <div class="message-section">
+                <h3 class="message-title">亲爱的老师</h3>
+                <div class="message-content">
+                    <div class="hologram-container">
+                        <div class="hologram-text" data-text="亲爱的老师，谢谢您教我们认识数字和字母，让我们学会了很多新知识！">
+                            亲爱的老师，谢谢您教我们认识数字和字母，让我们学会了很多新知识！
+                        </div>
+                        <div class="hologram-text" data-text="您就像AI助手一样聪明，像机器人一样有耐心，我们都很喜欢您！">
+                            您就像AI助手一样聪明，像机器人一样有耐心，我们都很喜欢您！
+                        </div>
+                        <div class="hologram-text" data-text="在这个特别的日子里，祝您教师节快乐，永远美丽！">
+                            在这个特别的日子里，祝您教师节快乐，永远美丽！
+                        </div>
+                        <div class="hologram-text" data-text="—— 张亦橙小朋友敬上">
+                            —— 张亦橙
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡片底部 -->
+        <div class="footer-section">
+            <p class="school-info">国家人工智能教育基地</p>
+            <p class="theme-text">用科创点亮节日，让老师的笑容因你的灵感而绽放！</p>
+        </div>
+    </div>
+
+    <script>
+        // 添加科技感交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.querySelector('.card-container');
+            
+            // 鼠标悬停效果
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.boxShadow = '0 25px 50px rgba(255, 105, 180, 0.4)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '0 20px 40px rgba(255, 105, 180, 0.2)';
+            });
+            
+            // 全息投影效果
+            function startHologramEffect() {
+                const hologramTexts = document.querySelectorAll('.hologram-text');
+                
+                hologramTexts.forEach((text, index) => {
+                    setTimeout(() => {
+                        text.classList.add('active');
+                        
+                        // 添加科技音效
+                        const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+                        audio.volume = 0.1;
+                        audio.play().catch(() => {});
+                        
+                        // 添加打字机效果
+                        typewriterEffect(text);
+                        
+                    }, index * 1000);
+                });
+            }
+            
+            // 打字机效果
+            function typewriterEffect(element) {
+                const text = element.textContent;
+                element.textContent = '';
+                let i = 0;
+                
+                function type() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(type, 50);
+                    }
+                }
+                
+                setTimeout(type, 500);
+            }
+            
+            // 延迟开始全息效果
+            setTimeout(startHologramEffect, 2000);
+            
+            // 超级可爱跳动机器人互动功能
+            const robot = document.querySelector('.robot');
+            const speechBubble = document.querySelector('.speech-bubble');
+            const robotBody = document.querySelector('.robot-body');
+            const robotHead = document.querySelector('.robot-head');
+            const sparkles = document.querySelectorAll('.sparkle');
+            
+            // 调试信息
+            console.log('机器人元素:', robot);
+            console.log('对话气泡元素:', speechBubble);
+            console.log('机器人身体元素:', robotBody);
+            
+            if (!robot) {
+                console.error('找不到机器人元素！');
+            }
+            if (!speechBubble) {
+                console.error('找不到对话气泡元素！');
+            }
+            
+            const encouragingMessages = [
+                "哇！你真棒！继续加油！",
+                "学习是一件超级快乐的事！",
+                "你是最聪明的小朋友！",
+                "老师为你感到骄傲！",
+                "相信自己，你能行！",
+                "今天也要开开心心的！",
+                "你是未来的小科学家！",
+                "加油，你是最棒的！",
+                "你好可爱啊！",
+                "我们一起学习吧！"
+            ];
+            
+            let messageIndex = 0;
+            let isSpeaking = false;
+            let clickCount = 0;
+            
+            // 显示对话气泡的函数
+            function showSpeechBubble(text) {
+                speechBubble.textContent = text;
+                speechBubble.style.opacity = '1';
+                speechBubble.style.visibility = 'visible';
+                console.log('显示对话气泡:', text);
+            }
+            
+            // 隐藏对话气泡的函数
+            function hideSpeechBubble() {
+                speechBubble.style.opacity = '0';
+                setTimeout(() => {
+                    speechBubble.style.visibility = 'hidden';
+                }, 300);
+                console.log('隐藏对话气泡');
+            }
+            
+            // 机器人自动打招呼
+            function robotGreeting() {
+                if (!isSpeaking) {
+                    isSpeaking = true;
+                    showSpeechBubble("你好！我是你的AI朋友！");
+                    
+                    // 机器人兴奋动画
+                    robotBody.style.animation = 'robotBounce 0.5s ease-in-out';
+                    setTimeout(() => {
+                        robotBody.style.animation = 'robotBounce 2s ease-in-out infinite';
+                    }, 500);
+                    
+                    setTimeout(() => {
+                        hideSpeechBubble();
+                        setTimeout(() => {
+                            isSpeaking = false;
+                        }, 300);
+                    }, 3000);
+                }
+            }
+            
+            // 点击机器人互动
+            robot.addEventListener('click', function(e) {
+                e.stopPropagation(); // 阻止事件冒泡
+                console.log('机器人被点击了！'); // 调试信息
+                
+                if (!isSpeaking) {
+                    isSpeaking = true;
+                    clickCount++;
+                    
+                    // 机器人点击动画
+                    robot.style.transform = 'scale(0.9) !important';
+                    robotBody.style.animation = 'robotBounce 0.3s ease-in-out';
+                    
+                    // 播放音效
+                    const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+                    audio.volume = 0.2;
+                    audio.play().catch(() => {});
+                    
+                    // 显示鼓励消息
+                    showSpeechBubble(encouragingMessages[messageIndex]);
+                    
+                    // 闪烁星星特效
+                    sparkles.forEach((sparkle, index) => {
+                        setTimeout(() => {
+                            sparkle.style.animation = 'sparkleFloat 0.5s ease-in-out';
+                            setTimeout(() => {
+                                sparkle.style.animation = 'sparkleFloat 2s ease-in-out infinite';
+                            }, 500);
+                        }, index * 100);
+                    });
+                    
+                    messageIndex = (messageIndex + 1) % encouragingMessages.length;
+                    
+                    setTimeout(() => {
+                        robot.style.transform = 'scale(1) !important';
+                        robotBody.style.animation = 'robotBounce 2s ease-in-out infinite';
+                    }, 300);
+                    
+                    setTimeout(() => {
+                        hideSpeechBubble();
+                        setTimeout(() => {
+                            isSpeaking = false;
+                        }, 300);
+                    }, 3000);
+                }
+            });
+            
+            // 鼠标悬停效果
+            robot.addEventListener('mouseenter', function(e) {
+                e.stopPropagation(); // 阻止事件冒泡
+                console.log('鼠标悬停在机器人上！'); // 调试信息
+                
+                if (!isSpeaking) {
+                    showSpeechBubble("点击我互动吧！");
+                    robot.style.transform = 'scale(1.1) !important';
+                }
+            });
+            
+            robot.addEventListener('mouseleave', function(e) {
+                e.stopPropagation(); // 阻止事件冒泡
+                
+                if (!isSpeaking) {
+                    hideSpeechBubble();
+                    robot.style.transform = 'scale(1) !important';
+                }
+            });
+            
+            // 定期自动打招呼
+            setTimeout(robotGreeting, 3000);
+            setInterval(robotGreeting, 12000);
+            
+            // 添加键盘音效
+            document.addEventListener('keydown', function() {
+                const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+                audio.volume = 0.1;
+                audio.play().catch(() => {});
+            });
+        });
+    </script>
+</body>
+</html>

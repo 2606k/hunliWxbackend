@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>用户管理</title>
+    <link rel="stylesheet" href="layui/css/layui.css">
+</head>
+<body>
+<div class="layui-container" style="margin-top: 30px;">
+    <div style="margin-bottom: 10px;">
+        <button class="layui-btn" id="addUserBtn">新增用户</button>
+    </div>
+    <table class="layui-hide" id="userTable" lay-filter="userTable"></table>
+</div>
+
+<!-- 用户表单弹窗 -->
+<!-- 已废弃，直接删除 -->
+
+<!-- 二维码库（CDN） -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="layui/layui.js"></script>
+<script>
+    function getUserFormHtml() {
+        return `
+        <form class="layui-form" lay-filter="userFormLayer" style="padding:20px;">
+            <input type="hidden" name="id">
+            <div class="layui-form-item">
+                <label class="layui-form-label">姓名</label>
+                <div class="layui-input-block">
+                    <input type="text" name="name" required lay-verify="required" placeholder="请输入姓名" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">所属企业</label>
+                <div class="layui-input-block">
+                    <input type="text" name="company" placeholder="请输入所属企业" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">来源</label>
+                <div class="layui-input-block">
+                    <input type="text" name="source" placeholder="请输入来源" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">企业名称</label>
+                <div class="layui-input-block">
+                    <input type="text" name="enterpriseName" placeholder="请输入企业名称" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">实名</label>
+                <div class="layui-input-block">
+                    <input type="text" name="realName" placeholder="请输入实名" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">职务</label>
+                <div class="layui-input-block">
+                    <input type="text" name="position" placeholder="请输入职务" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">头像</label>
+                <div class="layui-input-block" style="display: flex; align-items: center;">
+                    <button type="button" class="layui-btn layui-btn-normal" id="uploadPicBtnLayer">上传图片</button>
+                    <input type="file" id="picFileLayer" style="display:none;">
+                    <input type="hidden" name="pic" id="picInputLayer">
+                    <img id="picPreviewLayer" src="" style="height:40px; margin-left:10px; display:none;">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">创建时间</label>
+                <div class="layui-input-block">
+                    <input type="text" name="createTime" readonly placeholder="自动生成" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="submitUserLayer">提交</button>
+                </div>
+            </div>
+        </form>
+        `;
+    }
+
+    function bindUploadEventLayer(picUrl) {
+        var uploadBtn = document.getElementById('uploadPicBtnLayer');
+        var fileInput = document.getElementById('picFileLayer');
+        var picInput = document.getElementById('picInputLayer');
+        var picPreview = document.getElementById('picPreviewLayer');
+        // 初始化预览
+        if(picUrl){
+            picInput.value = picUrl;
+            picPreview.src = picUrl;
+            picPreview.style.display = '';
+        } else {
+            picInput.value = '';
+            picPreview.src = '';
+            picPreview.style.display = 'none';
+        }
+        if(uploadBtn && fileInput){
+            uploadBtn.onclick = function() {
+                fileInput.click();
+            };
+            fileInput.onchange = function() {
+                var file = fileInput.files[0];
+                if (!file) return;
+                var formData = new FormData();
+                formData.append('file', file);
+                fetch('/oss/upload', {
+                    method: 'POST',
+                    body: formData
+                }).then(res => res.json()).then(res => {
+                    var ok = res && (res.code === 0 || res.code === 200);
+                    if(ok){
+                        var url = (res.data != null) ? res.data : '';
+                        picInput.value = url;
+                        if(url){
+                            picPreview.src = url;
+                            picPreview.style.display = '';
+                        }
+                        layer.msg('上传成功');
+                    }else{
+                        layer.msg((res && res.msg) || '上传失败');
+                    }
+                });
+            };
+        }
+    }
+
+    layui.use(['table', 'form', 'layer'], function(){
+        var table = layui.table, form = layui.form, layer = layui.layer;
+
+        // 渲染表格
+        table.render({
+            elem: '#userTable',
+            id: 'userTable',
+            url: '/user/list', // 后端接口
+            method: 'get',
+            cols: [[
+                {field:'name', title:'姓名'},
+                {field:'company', title:'所属企业'},
+                {field:'source', title:'来源'},
+                {field:'enterpriseName', title:'企业名称'},
+                {field:'realName', title:'实名'},
+                {field:'position', title:'职务'},
+                {field:'createTime', title:'创建时间', templet: function(d){ return d.createTime ? new Date(d.createTime).toLocaleString() : '';}},
+                {field:'pic', title:'头像', templet: function(d){ return d.pic ? '<img src="'+d.pic+'" style="height:30px;">' : '';}},
+                {fixed: 'right', title:'操作', toolbar: '#barDemo', width:220}
+            ]],
+            page: true,
+            parseData: function(res){
+                // 适配后端 { code:200, data:{ records:[], total } }
+                var success = (res && (res.code === 0 || res.code === 200));
+                var data = res && res.data ? res.data : {};
+                return {
+                    code: success ? 0 : (res && res.code != null ? res.code : 1),
+                    msg: (res && res.msg) ? res.msg : '',
+                    count: data.total != null ? data.total : (data.count != null ? data.count : 0),
+                    data: Array.isArray(data.records) ? data.records : (Array.isArray(data.list) ? data.list : [])
+                };
+            }
+        });
+
+        // 新增用户
+        document.getElementById('addUserBtn').onclick = function(){
+            layer.open({
+                type: 1,
+                title: '新增用户',
+                content: getUserFormHtml(),
+                area: ['500px', '600px'],
+                success: function(layero, index){
+                    form.render();
+                    form.val('userFormLayer', {id: '', name: '', company: '', source: '', enterpriseName: '', realName: '', position: '', pic: '', createTime: ''});
+                    bindUploadEventLayer();
+                }
+            });
+        };
+
+        // 表单提交（弹窗表单）
+        form.on('submit(submitUserLayer)', function(data){
+            var url = data.field.id ? '/user/update' : '/user/add';
+            fetch(url, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data.field)
+            }).then(res => res.json()).then(res => {
+                var ok = res && (res.code === 0 || res.code === 200);
+                if(ok){
+                    layer.msg('操作成功');
+                    layer.closeAll();
+                    table.reload('userTable', {page: {curr: 1}});
+                }else{
+                    layer.msg(res.msg || '操作失败');
+                }
+            });
+            return false;
+        });
+
+        // 监听表格操作
+        table.on('tool(userTable)', function(obj){
+            var data = obj.data;
+            if(obj.event === 'edit'){
+                layer.open({
+                    type: 1,
+                    title: '编辑用户',
+                    content: getUserFormHtml(),
+                    area: ['500px', '600px'],
+                    success: function(layero, index){
+                        if(data.createTime){
+                            data.createTime = new Date(data.createTime).toLocaleString();
+                        }
+                        form.render();
+                        form.val('userFormLayer', data);
+                        bindUploadEventLayer(data.pic);
+                    }
+                });
+            } else if(obj.event === 'del'){
+                layer.confirm('确定删除吗？', function(index){
+                    fetch('/user/' + data.id, {
+                        method: 'DELETE'
+                    }).then(res => res.json()).then(res => {
+                        var ok = res && (res.code === 0 || res.code === 200);
+                        if(ok){
+                            layer.msg('删除成功');
+                            table.reload('userTable');
+                        }else{
+                            layer.msg(res.msg || '删除失败');
+                        }
+                    });
+                    layer.close(index);
+                });
+            } else if (obj.event === 'qrcode') {
+                var link = "http://gzlove.top" + '/add-friend.html?id=' + encodeURIComponent(data.id);
+                var html = '\n<div style="padding:20px; text-align:center;">\n  <div id="qrcodeBox" style="display:inline-block; padding:10px; background:#fff;"></div>\n  <div style="margin-top:12px; color:#666; word-break:break-all;">' + link + '</div>\n</div>';
+                layer.open({
+                    type: 1,
+                    title: '生成二维码',
+                    area: ['320px', '380px'],
+                    content: html,
+                    success: function(){
+                        var box = document.getElementById('qrcodeBox');
+                        if (box) {
+                            new QRCode(box, { text: link, width: 220, height: 220 });
+                        }
+                    }
+                });
+            }
+        });
+    });
+</script>
+
+<!-- 操作栏模板 -->
+<script type="text/html" id="barDemo">
+    <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+    <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+    <a class="layui-btn layui-btn-warm layui-btn-xs" lay-event="qrcode">生成二维码</a>
+</script>
+</body>
+</html>

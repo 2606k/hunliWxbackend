@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理想超充惊喜来电</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 414px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 主横幅区域 */
+        .banner {
+            background: url('./img/background.jpg') no-repeat center center;
+            background-size: cover;
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+
+        /* 文本内容区域 */
+        .content-section {
+            padding: 30px 20px;
+            text-align: center;
+            background: white;
+        }
+
+        .main-heading {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .sub-heading {
+            font-size: 18px;
+            color: #FF6B35;
+            margin-bottom: 15px;
+        }
+
+        .body-text {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        /* 高亮区域 */
+        .highlighted-section {
+            margin: 20px;
+            border: 3px solid #FF4444;
+            border-radius: 15px;
+            padding: 20px;
+            background: white;
+            position: relative;
+        }
+
+        .highlight-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .text-content {
+            flex: 1;
+        }
+
+        .text-content p {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .qr-section {
+            text-align: center;
+        }
+
+        .qr-code {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .qr-code:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-text {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .instruction {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #FF4444;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        /* 底部说明文字 */
+        .footer-section {
+            padding: 20px;
+            background: #f8f8f8;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .footer-text {
+            flex: 1;
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .footer-text p {
+            margin-bottom: 10px;
+        }
+
+        .footer-qr {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .footer-qr-code {
+            width: 100px;
+            height: 100px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 0 auto 8px;
+            overflow: hidden;
+            background: #2E8B57;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer-qr-code:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer-qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .footer-qr-code::before {
+            content: '理想';
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .footer-qr-text {
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 375px) {
+            .highlight-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .text-content {
+                margin-bottom: 15px;
+            }
+            
+            .main-heading {
+                font-size: 20px;
+            }
+            
+            .sub-heading {
+                font-size: 16px;
+            }
+            
+            .footer-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .footer-qr-code {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .footer-qr-text {
+                font-size: 11px;
+            }
+        }
+
+        /* 右下角固定二维码 */
+        .fixed-qr {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            max-width: 120px;
+        }
+
+        .fixed-qr:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+        }
+
+        .fixed-qr-code {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 0 auto 8px;
+            overflow: hidden;
+            background: #2E8B57;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .fixed-qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .fixed-qr-code::before {
+            content: '理想';
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .fixed-qr-text {
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .fixed-qr {
+                bottom: 15px;
+                right: 15px;
+                padding: 12px;
+                max-width: 100px;
+            }
+            
+            .fixed-qr-code {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .fixed-qr-text {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 主横幅区域 -->
+        <div class="banner">
+        </div>
+
+        <!-- 文本内容区域 -->
+        <div class="content-section">
+            <h1 class="main-heading">理想超充惊喜来电</h1>
+            <h2 class="sub-heading">专属福利</h2>
+            <p class="body-text">理想超充里程碑·浙江400站</p>
+            <p class="body-text">试驾即享30度电卡</p>
+        </div>
+
+        <!-- 高亮区域 - 二维码和预约 -->
+        <div class="highlighted-section">
+            <div class="highlight-content">
+                <div class="text-content">
+                    <p>·充电用户点击预约试驾,</p>
+                    <p>完成即可获得专属30度电卡一份</p>
+                </div>
+                <div class="qr-section">
+                    <div class="qr-code">
+                        <img src="./img/yy.jpg" alt="预约试驾二维码">
+                    </div>
+                </div>
+            </div>
+            <div class="instruction"></div>
+        </div>
+
+        <!-- 底部说明文字 -->
+        <div class="footer-section">
+            <div class="footer-text">
+                <p>*为庆祝浙江省理想超充站超过400站,数量全国第一!8月22日至9月7日,充电用户试驾理想全系车型,即送30度电卡。</p>
+                <p>领取方式:试驾完成后找到你的试驾专家完成登记即可。</p>
+                <p>电卡使用周期90天,过期不予补发。(一个用户最多仅能参与一次活动)</p>
+            </div>
+            <div class="footer-qr">
+                <div class="footer-qr-code">
+                    <img src="./img/ma.png" alt="预约试驾二维码">
+                </div>
+                <div class="footer-qr-text">扫码预约试驾</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右下角固定二维码 -->
+    <div class="fixed-qr">
+        <div class="fixed-qr-code">
+            <img src="./img/ma.png" alt="预约试驾二维码">
+        </div>
+        <div class="fixed-qr-text">扫码预约试驾</div>
+    </div>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取二维码元素
+            const qrCode = document.querySelector('.qr-code');
+            const fixedQrCode = document.querySelector('.fixed-qr-code');
+            const footerQrCode = document.querySelector('.footer-qr-code');
+            
+            // 为二维码添加点击事件
+            qrCode.addEventListener('click', function() {
+                // 跳转到理想汽车试驾页面
+                window.location.href = 'https://www.lixiang.com/drive/shop.html?transparent=2&carModel=i8';
+            });
+            
+            // 添加点击提示效果
+            qrCode.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            qrCode.addEventListener('mouseup', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            qrCode.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            // 添加触摸事件支持（移动端）
+            qrCode.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            qrCode.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(1.05)';
+                // 延迟跳转，让用户看到点击效果
+                setTimeout(() => {
+                    window.location.href = 'https://www.lixiang.com/drive/shop.html?transparent=2&carModel=i8';
+                }, 200);
+            });
+            
+            // 为右下角固定二维码添加点击事件
+            fixedQrCode.addEventListener('click', function() {
+                window.location.href = 'https://www.lixiang.com/drive/shop.html?transparent=2&carModel=i8';
+            });
+            
+            // 为右下角固定二维码添加触摸事件支持（移动端）
+            fixedQrCode.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            fixedQrCode.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    window.location.href = 'https://www.lixiang.com/drive/shop.html?transparent=2&carModel=i8';
+                }, 200);
+            });
+            
+            // 为底部二维码添加点击事件
+            footerQrCode.addEventListener('click', function() {
+                window.location.href = 'https://www.lixiang.com/drive/shop.html?transparent=2&carModel=i8';
+            });
+            
+            // 为底部二维码添加触摸事件支持（移动端）
+            footerQrCode.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            footerQrCode.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    window.location.href = 'https://www.lixiang.com/drive/shop.html?transparent=2&carModel=i8';
+                }, 200);
+            });
+            
+            // 添加页面加载动画
+            const banner = document.querySelector('.banner');
+            const contentSection = document.querySelector('.content-section');
+            const highlightedSection = document.querySelector('.highlighted-section');
+            
+            // 页面元素淡入动画
+            setTimeout(() => {
+                banner.style.opacity = '1';
+                banner.style.transform = 'translateY(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                contentSection.style.opacity = '1';
+                contentSection.style.transform = 'translateY(0)';
+            }, 300);
+            
+            setTimeout(() => {
+                highlightedSection.style.opacity = '1';
+                highlightedSection.style.transform = 'translateY(0)';
+            }, 500);
+            
+            // 初始化动画状态
+            banner.style.opacity = '0';
+            banner.style.transform = 'translateY(-20px)';
+            banner.style.transition = 'all 0.8s ease';
+            
+            contentSection.style.opacity = '0';
+            contentSection.style.transform = 'translateY(-20px)';
+            contentSection.style.transition = 'all 0.8s ease';
+            
+            highlightedSection.style.opacity = '0';
+            highlightedSection.style.transform = 'translateY(-20px)';
+            highlightedSection.style.transition = 'all 0.8s ease';
+            
+
+        });
+    </script>
+</body>
+</html>

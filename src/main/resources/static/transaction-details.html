@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>收支明细</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            background-color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #000;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-icon {
+            font-size: 18px;
+            color: #666;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .header-icon:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* 筛选栏 */
+        .filter-bar {
+            background-color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            border-radius: 16px;
+            background-color: #f8f8f8;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .filter-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .filter-text {
+            font-size: 14px;
+            color: #000;
+        }
+
+        .filter-arrow {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 交易记录容器 */
+        .transactions-container {
+            padding: 0 16px;
+        }
+
+        /* 月份分组 */
+        .month-group {
+            margin-bottom: 20px;
+        }
+
+        /* 月份头部 */
+        .month-header {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 50%, #f8fbff 100%);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .month-header::before {
+            content: "Feb";
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            font-size: 48px;
+            font-weight: 300;
+            color: rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        .month-header.march::before {
+            content: "Mar";
+        }
+
+        .month-header.january::before {
+            content: "Jan";
+        }
+
+        .month-header.may::before {
+            content: "May";
+        }
+
+        .month-header.july::before {
+            content: "Jul";
+        }
+
+        .month-header.august::before {
+            content: "Aug";
+        }
+
+        .month-header.june::before {
+            content: "Jun";
+        }
+
+        .month-header.april::before {
+            content: "Apr";
+        }
+
+        .month-left {
+            flex: 1;
+        }
+
+        .month-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        .month-title .month-number {
+            font-size: 28px;
+        }
+
+        .month-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .summary-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+        }
+
+        .summary-row > div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-label {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .summary-amount {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .income {
+            color: #000;
+        }
+
+        .expense {
+            color: #000;
+        }
+
+        .info-icon {
+            font-size: 12px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .monthly-bill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #000;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .monthly-bill i {
+            font-size: 12px;
+        }
+
+        .month-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            margin-right: -10px;
+        }
+
+        .analyze-btn {
+            background-color: #007AFF;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px 0 0 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .analyze-btn:hover {
+            background-color: #0056CC;
+        }
+
+        /* 交易记录项 */
+        .transaction-item {
+            background-color: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            position: relative;
+        }
+
+        .transaction-item:hover {
+            background-color: #f8f8f8;
+        }
+
+
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #333;
+            flex-shrink: 0;
+            background-color: #f5f5f5;
+        }
+
+        .icon-salary {
+            background-color: #f5f5f5;
+        }
+
+        .icon-transfer {
+            background-color: #f5f5f5;
+        }
+
+        .transaction-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .transaction-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #999;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .transaction-details {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .transaction-amount {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .amount-value {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .amount-balance {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .exclude-tag {
+            background-color: #f0f0f0;
+            color: #999;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 10px;
+            display: inline-block;
+        }
+
+        /* 日期分隔符 */
+        .date-separator {
+            padding: 6px 0;
+            font-size: 14px;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        /* 红色高亮线 */
+        .highlight-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            bottom: 0;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 480px) {
+            .header {
+                padding: 10px 12px;
+            }
+
+            .filter-bar {
+                padding: 10px 12px;
+            }
+
+            .transactions-container {
+                padding: 0 12px;
+            }
+
+            .month-header {
+                padding: 12px;
+            }
+
+            .transaction-item {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <button class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="page-title">收支明细</div>
+        <div class="header-right">
+            <div class="header-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="header-icon">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="filter-bar">
+        <div class="filter-item">
+            <span class="filter-text">2025.08</span>
+            <i class="fas fa-chevron-down filter-arrow"></i>
+        </div>
+        <div class="filter-item" style="margin-right: 90px;">
+            <span class="filter-text">全部账户</span>
+            <i class="fas fa-chevron-down filter-arrow"></i>
+        </div>
+        <div class="filter-item">
+            <span class="filter-text">筛选</span>
+            <i class="fas fa-chevron-down filter-arrow"></i>
+        </div>
+    </div>
+
+                   <!-- 交易记录容器 -->
+      <div class="transactions-container">
+          <!-- 8月交易记录 -->
+          <div class="month-group">
+              <!-- 8月头部 -->
+              <div class="month-header august">
+                  <div class="month-left">
+                      <div class="month-title"><span class="month-number">8</span>月</div>
+                      <div class="month-summary">
+                          <div class="summary-row">
+                              <div>
+                                  <span class="summary-label">收入</span>
+                                  <span class="summary-amount income">¥0.00</span>
+                              </div>
+                              <div>
+                                  <span class="summary-label">支出</span>
+                                  <span class="summary-amount expense">¥0.00</span>
+                                  <i class="fas fa-info-circle info-icon"></i>
+                              </div>
+                          </div>
+                          <div class="monthly-bill">
+                              <i class="fas fa-file-alt"></i>
+                              <span>月度账单</span>
+                              <i class="fas fa-chevron-right"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="month-right">
+                      <button class="analyze-btn">分析</button>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 7月交易记录 -->
+          <div class="month-group">
+              <!-- 7月头部 -->
+              <div class="month-header july">
+                  <div class="month-left">
+                      <div class="month-title"><span class="month-number">7</span>月</div>
+                      <div class="month-summary">
+                          <div class="summary-row">
+                              <div>
+                                  <span class="summary-label">收入</span>
+                                  <span class="summary-amount income">¥0.00</span>
+                              </div>
+                              <div>
+                                  <span class="summary-label">支出</span>
+                                  <span class="summary-amount expense">¥0.00</span>
+                                  <i class="fas fa-info-circle info-icon"></i>
+                              </div>
+                          </div>
+                          <div class="monthly-bill">
+                              <i class="fas fa-file-alt"></i>
+                              <span>月度账单</span>
+                              <i class="fas fa-chevron-right"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="month-right">
+                      <button class="analyze-btn">分析</button>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 6月交易记录 -->
+          <div class="month-group">
+              <!-- 6月头部 -->
+              <div class="month-header june">
+                  <div class="month-left">
+                      <div class="month-title"><span class="month-number">6</span>月</div>
+                      <div class="month-summary">
+                          <div class="summary-row">
+                              <div>
+                                  <span class="summary-label">收入</span>
+                                  <span class="summary-amount income">¥8,783.94</span>
+                              </div>
+                              <div>
+                                  <span class="summary-label">支出</span>
+                                  <span class="summary-amount expense">¥8,700.00</span>
+                                  <i class="fas fa-info-circle info-icon"></i>
+                              </div>
+                          </div>
+                          <div class="monthly-bill">
+                              <i class="fas fa-file-alt"></i>
+                              <span>月度账单</span>
+                              <i class="fas fa-chevron-right"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="month-right">
+                      <button class="analyze-btn">分析</button>
+                  </div>
+              </div>
+
+              <!-- 6月15日 -->
+              <div class="date-separator">6.15</div>
+
+              <!-- ATM取款 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-transfer">
+                      <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">ATM取款</div>
+                      <div class="transaction-details">尾号3574 13:20</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value expense">-¥8,700.00</div>
+                      <div class="amount-balance">余额:¥83.94</div>
+                  </div>
+              </div>
+
+              <!-- 6月14日 -->
+              <div class="date-separator">6.14</div>
+
+              <!-- 工资或奖金 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-salary">
+                      <i class="fas fa-gift"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">工资或奖金</div>
+                      <div class="transaction-details">尾号3574 10:15</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value income">+¥8,783.94</div>
+                      <div class="amount-balance">余额:¥8,783.94</div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 5月交易记录 -->
+          <div class="month-group">
+              <!-- 5月头部 -->
+              <div class="month-header may">
+                  <div class="month-left">
+                      <div class="month-title"><span class="month-number">5</span>月</div>
+                      <div class="month-summary">
+                          <div class="summary-row">
+                              <div>
+                                  <span class="summary-label">收入</span>
+                                  <span class="summary-amount income">¥0.00</span>
+                              </div>
+                              <div>
+                                  <span class="summary-label">支出</span>
+                                  <span class="summary-amount expense">¥0.00</span>
+                                  <i class="fas fa-info-circle info-icon"></i>
+                              </div>
+                          </div>
+                          <div class="monthly-bill">
+                              <i class="fas fa-file-alt"></i>
+                              <span>月度账单</span>
+                              <i class="fas fa-chevron-right"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="month-right">
+                      <button class="analyze-btn">分析</button>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 4月交易记录 -->
+          <div class="month-group">
+              <!-- 4月头部 -->
+              <div class="month-header april">
+                  <div class="month-left">
+                      <div class="month-title"><span class="month-number">4</span>月</div>
+                      <div class="month-summary">
+                          <div class="summary-row">
+                              <div>
+                                  <span class="summary-label">收入</span>
+                                  <span class="summary-amount income">¥8,783.94</span>
+                              </div>
+                              <div>
+                                  <span class="summary-label">支出</span>
+                                  <span class="summary-amount expense">¥8,700.00</span>
+                                  <i class="fas fa-info-circle info-icon"></i>
+                              </div>
+                          </div>
+                          <div class="monthly-bill">
+                              <i class="fas fa-file-alt"></i>
+                              <span>月度账单</span>
+                              <i class="fas fa-chevron-right"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="month-right">
+                      <button class="analyze-btn">分析</button>
+                  </div>
+              </div>
+
+              <!-- 4月30日 -->
+              <div class="date-separator">4.30</div>
+
+              <!-- ATM取款 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-transfer">
+                      <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">ATM取款</div>
+                      <div class="transaction-details">尾号3574 11:45</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value expense">-¥8,700.00</div>
+                      <div class="amount-balance">余额:¥83.94</div>
+                  </div>
+              </div>
+
+              <!-- 4月29日 -->
+              <div class="date-separator">4.29</div>
+
+              <!-- 工资或奖金 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-salary">
+                      <i class="fas fa-gift"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">工资或奖金</div>
+                      <div class="transaction-details">尾号3574 17:30</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value income">+¥8,783.94</div>
+                      <div class="amount-balance">余额:¥8,783.94</div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 3月交易记录 -->
+          <div class="month-group">
+              <!-- 3月头部 -->
+              <div class="month-header march">
+                  <div class="month-left">
+                      <div class="month-title"><span class="month-number">3</span>月</div>
+                      <div class="month-summary">
+                          <div class="summary-row">
+                              <div>
+                                  <span class="summary-label">收入</span>
+                                  <span class="summary-amount income">¥8,783.94</span>
+                              </div>
+                              <div>
+                                  <span class="summary-label">支出</span>
+                                  <span class="summary-amount expense">¥8,700.00</span>
+                                  <i class="fas fa-info-circle info-icon"></i>
+                              </div>
+                          </div>
+                          <div class="monthly-bill">
+                              <i class="fas fa-file-alt"></i>
+                              <span>月度账单</span>
+                              <i class="fas fa-chevron-right"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="month-right">
+                      <button class="analyze-btn">分析</button>
+                  </div>
+              </div>
+
+              <!-- 3月26日 -->
+              <div class="date-separator">3.26</div>
+
+              <!-- ATM取款 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-transfer">
+                      <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">ATM取款</div>
+                      <div class="transaction-details">尾号3574 14:15</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value expense">-¥8,700.00</div>
+                      <div class="amount-balance">余额:¥83.94</div>
+                  </div>
+              </div>
+
+              <!-- 3月25日 -->
+              <div class="date-separator">3.25</div>
+
+              <!-- 工资或奖金 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-salary">
+                      <i class="fas fa-gift"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">工资或奖金</div>
+                      <div class="transaction-details">尾号3574 09:20</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value income">+¥8,783.94</div>
+                      <div class="amount-balance">余额:¥8,783.94</div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 2月交易记录 -->
+          <div class="month-group">
+              <!-- 2月头部 -->
+              <div class="month-header">
+                  <div class="month-left">
+                      <div class="month-title"><span class="month-number">2</span>月</div>
+                      <div class="month-summary">
+                          <div class="summary-row">
+                              <div>
+                                  <span class="summary-label">收入</span>
+                                  <span class="summary-amount income">¥8,783.94</span>
+                              </div>
+                              <div>
+                                  <span class="summary-label">支出</span>
+                                  <span class="summary-amount expense">¥8,700.00</span>
+                                  <i class="fas fa-info-circle info-icon"></i>
+                              </div>
+                          </div>
+                          <div class="monthly-bill">
+                              <i class="fas fa-file-alt"></i>
+                              <span>月度账单</span>
+                              <i class="fas fa-chevron-right"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="month-right">
+                      <button class="analyze-btn">分析</button>
+                  </div>
+              </div>
+
+              <!-- 2月28日 -->
+              <div class="date-separator">2.28</div>
+
+              <!-- ATM取款 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-transfer">
+                      <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">ATM取款</div>
+                      <div class="transaction-details">尾号3574 16:30</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value expense">-¥8,700.00</div>
+                      <div class="amount-balance">余额:¥83.94</div>
+                  </div>
+              </div>
+
+              <!-- 2月27日 -->
+              <div class="date-separator">2.27</div>
+
+              <!-- 工资或奖金 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-salary">
+                      <i class="fas fa-gift"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">工资或奖金</div>
+                      <div class="transaction-details">尾号3574 16:50</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value income">+¥8,783.94</div>
+                      <div class="amount-balance">余额:¥8,783.94</div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 1月交易记录 -->
+          <div class="month-group">
+              <!-- 1月头部 -->
+              <div class="month-header january">
+                  <div class="month-left">
+                      <div class="month-title"><span class="month-number">1</span>月</div>
+                      <div class="month-summary">
+                          <div class="summary-row">
+                              <div>
+                                  <span class="summary-label">收入</span>
+                                  <span class="summary-amount income">¥8,254.73</span>
+                              </div>
+                              <div>
+                                  <span class="summary-label">支出</span>
+                                  <span class="summary-amount expense">¥8,250.00</span>
+                                  <i class="fas fa-info-circle info-icon"></i>
+                              </div>
+                          </div>
+                          <div class="monthly-bill">
+                              <i class="fas fa-file-alt"></i>
+                              <span>月度账单</span>
+                              <i class="fas fa-chevron-right"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="month-right">
+                      <button class="analyze-btn">分析</button>
+                  </div>
+              </div>
+
+              <!-- 1月21日 -->
+              <div class="date-separator">1.21</div>
+
+              <!-- ATM取款 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-transfer">
+                      <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">ATM取款</div>
+                      <div class="transaction-details">尾号3574 12:30</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value expense">-¥8,250.00</div>
+                      <div class="amount-balance">余额:¥4.73</div>
+                  </div>
+              </div>
+
+              <!-- 1月20日 -->
+              <div class="date-separator">1.20</div>
+
+              <!-- 工资或奖金 -->
+              <div class="transaction-item">
+                  <div class="transaction-icon icon-salary">
+                      <i class="fas fa-gift"></i>
+                  </div>
+                  <div class="transaction-content">
+                      <div class="transaction-title">工资或奖金</div>
+                      <div class="transaction-details">尾号3574 15:13</div>
+                  </div>
+                  <div class="transaction-amount">
+                      <div class="amount-value income">+¥8,254.73</div>
+                      <div class="amount-balance">余额:¥8,254.73</div>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+    <script>
+        // 添加交互功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 返回按钮功能
+            document.querySelector('.back-btn').addEventListener('click', function() {
+                history.back();
+            });
+
+            // 交易项点击效果
+            document.querySelectorAll('.transaction-item').forEach(function(item) {
+                item.addEventListener('click', function() {
+                    // 获取交易数据
+                    const title = this.querySelector('.transaction-title').textContent;
+                    const details = this.querySelector('.transaction-details').textContent;
+                    const amountElement = this.querySelector('.amount-value');
+                    const balanceElement = this.querySelector('.amount-balance');
+                    
+                                         // 解析金额和类型
+                     const amountText = amountElement.textContent;
+                     const isExpense = amountText.includes('-');
+                     let amount = amountText.replace(/[¥+\-]/g, '');
+                     let balance = balanceElement.textContent.replace('余额:', '').replace('¥', '');
+                     
+                     // 解析时间 - 从交易详情中提取日期和时间
+                     const timeMatch = details.match(/(\d{1,2}):(\d{2})/);
+                     
+                     // 获取当前交易项前面的日期分隔符
+                     const currentItem = this;
+                     let dateSeparator = null;
+                     let prevElement = currentItem.previousElementSibling;
+                     
+                     // 向上查找最近的日期分隔符
+                     while (prevElement) {
+                         if (prevElement.classList.contains('date-separator')) {
+                             dateSeparator = prevElement.textContent;
+                             break;
+                         }
+                         prevElement = prevElement.previousElementSibling;
+                     }
+                     
+                     let time;
+                     if (dateSeparator && timeMatch) {
+                         // 从日期分隔符中获取月份和日期
+                         const dateMatch = dateSeparator.match(/(\d{1,2})\.(\d{1,2})/);
+                         if (dateMatch) {
+                             const month = dateMatch[1].padStart(2, '0');
+                             const day = dateMatch[2].padStart(2, '0');
+                             const hour = timeMatch[1].padStart(2, '0');
+                             const minute = timeMatch[2].padStart(2, '0');
+                             time = `2025-${month}-${day} ${hour}:${minute}:00`;
+                         } else {
+                             time = '2025-07-15 16:34:42';
+                         }
+                     } else {
+                         time = '2025-07-15 16:34:42';
+                     }
+                     
+                                          // 根据交易类型设置不同的参数
+                      let channel, transactionType, remarks, category;
+                      
+                      if (title === 'ATM取款') {
+                          channel = 'ATM';
+                          transactionType = '现金';
+                          remarks = 'ATM取款';
+                          category = '现金支出';
+                          // ATM取款使用实际交易金额，但余额需要调整
+                          // 根据实际金额计算余额
+                          const actualAmount = parseFloat(amount.replace(',', ''));
+                          const actualBalance = parseFloat(balance.replace(',', ''));
+                          balance = (actualBalance + actualAmount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                      } else if (title === '工资或奖金') {
+                         channel = '柜面';
+                         transactionType = '转账';
+                         remarks = '工资';
+                         category = '工资福利';
+                     } else {
+                         channel = '柜面';
+                         transactionType = '转账';
+                         remarks = '';
+                         category = '其他';
+                     }
+                     
+                     // 构建URL参数
+                     const params = new URLSearchParams({
+                         type: isExpense ? 'expense' : 'income',
+                         amount: amount,
+                         balance: balance,
+                         title: title,
+                         account: '622391******3574',
+                         time: time,
+                         summary: title,
+                         channel: channel,
+                         transactionType: transactionType,
+                         remarks: remarks,
+                         category: category
+                     });
+                    
+                    // 跳转到详情页面
+                    window.location.href = `transaction-detail.html?${params.toString()}`;
+                });
+            });
+            
+            // 辅助函数：获取当前月份
+            function getCurrentMonth() {
+                const month = new Date().getMonth() + 1;
+                return month.toString().padStart(2, '0');
+            }
+            
+            // 辅助函数：获取当前日期
+            function getCurrentDay() {
+                const day = new Date().getDate();
+                return day.toString().padStart(2, '0');
+            }
+
+            // 筛选项点击效果
+            document.querySelectorAll('.filter-item').forEach(function(item) {
+                item.addEventListener('click', function() {
+                    // 这里可以添加下拉菜单逻辑
+                    console.log('筛选项被点击:', this.querySelector('.filter-text').textContent);
+                });
+            });
+
+            // 分析按钮点击效果
+            document.querySelectorAll('.analyze-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    console.log('分析按钮被点击');
+                });
+            });
+
+            // 月度账单点击效果
+            document.querySelectorAll('.monthly-bill').forEach(function(bill) {
+                bill.addEventListener('click', function() {
+                    console.log('月度账单被点击');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

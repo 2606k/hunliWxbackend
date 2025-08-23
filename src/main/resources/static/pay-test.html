@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微信支付测试</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #00b894;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background: #00a085;
+        }
+        .qrcode-container {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: none;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>微信支付测试</h1>
+        
+        <div class="form-group">
+            <label>收件人姓名：</label>
+            <input type="text" id="receiverName" placeholder="请输入收件人姓名">
+        </div>
+        
+        <div class="form-group">
+            <label>手机号码：</label>
+            <input type="tel" id="receiverPhone" placeholder="请输入手机号码">
+        </div>
+        
+        <div class="form-group">
+            <label>收货地址：</label>
+            <input type="text" id="receiverAddress" placeholder="请输入详细收货地址">
+        </div>
+        
+        <button onclick="createPayment()">创建支付订单</button>
+        
+        <div class="qrcode-container" id="qrcodeContainer">
+            <h3>请使用微信扫描二维码完成支付</h3>
+            <div id="qrcode"></div>
+            <p id="orderInfo"></p>
+            <div id="status" class="status"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentOutTradeNo = null;
+        let pollInterval = null;
+
+        function createPayment() {
+            // 验证表单
+            const receiverName = document.getElementById('receiverName').value.trim();
+            const receiverPhone = document.getElementById('receiverPhone').value.trim();
+            const receiverAddress = document.getElementById('receiverAddress').value.trim();
+            
+            if (!receiverName || !receiverPhone || !receiverAddress) {
+                alert('请填写完整的收货信息');
+                return;
+            }
+            
+            // 验证手机号
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            if (!phoneRegex.test(receiverPhone)) {
+                alert('请输入正确的手机号码');
+                return;
+            }
+            
+            // 收集支付数据
+            const formData = {
+                productId: 1,
+                quantity: 1,
+                totalAmount: 79.00,
+                receiver: receiverName,
+                receiverPhone: receiverPhone,
+                address: receiverAddress
+            };
+            
+            // 调用后端API
+            fetch('/api/pay/create-and-pay', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code === 200 && data.data.success) {
+                    // 显示二维码
+                    showQRCode(data.data.codeUrl, data.data.outTradeNo, data.data.orderNo);
+                    // 开始轮询支付状态
+                    startPolling(data.data.outTradeNo);
+                } else {
+                    showStatus('支付创建失败：' + (data.msg || '未知错误'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('支付请求失败:', error);
+                showStatus('支付请求失败，请重试', 'error');
+            });
+        }
+        
+        function showQRCode(codeUrl, outTradeNo, orderNo) {
+            currentOutTradeNo = outTradeNo;
+            const container = document.getElementById('qrcodeContainer');
+            const qrcodeDiv = document.getElementById('qrcode');
+            const orderInfo = document.getElementById('orderInfo');
+            
+            // 清空之前的二维码
+            qrcodeDiv.innerHTML = '';
+            
+            // 生成二维码
+            new QRCode(qrcodeDiv, {
+                text: codeUrl,
+                width: 200,
+                height: 200
+            });
+            
+            orderInfo.innerHTML = `
+                <p>微信订单号：${outTradeNo}</p>
+                <p style="color: #e74c3c; font-weight: bold;">请记住您的订单号：${orderNo}</p>
+                <p style="font-size: 12px; color: #666;">如需联系客服，请提供此订单号</p>
+            `;
+            container.style.display = 'block';
+            
+            showStatus('请使用微信扫描二维码完成支付', 'success');
+        }
+        
+        function startPolling(outTradeNo) {
+            // 清除之前的轮询
+            if (pollInterval) {
+                clearInterval(pollInterval);
+            }
+            
+            pollInterval = setInterval(() => {
+                fetch(`/api/pay/status/${outTradeNo}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 200) {
+                        const status = data.data;
+                        if (status === 1) { // 支付成功
+                            clearInterval(pollInterval);
+                            showStatus('支付成功！', 'success');
+                            // 3秒后跳转到成功页面
+                            setTimeout(() => {
+                                alert('支付成功！');
+                                location.reload();
+                            }, 3000);
+                        } else if (status === 2) { // 支付失败
+                            clearInterval(pollInterval);
+                            showStatus('支付失败', 'error');
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('查询支付状态失败:', error);
+                });
+            }, 3000); // 每3秒查询一次
+            
+            // 5分钟后停止轮询
+            setTimeout(() => {
+                if (pollInterval) {
+                    clearInterval(pollInterval);
+                    showStatus('支付超时，请重新下单', 'error');
+                }
+            }, 300000);
+        }
+        
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status ' + type;
+        }
+    </script>
+</body>
+</html>

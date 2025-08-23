@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>缘聚普迦笛，共享未来路 - 跨行业资源交流会</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 顶部 Banner 区 */
+        .banner {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .banner-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f4e4c1 0%, #ffffff 50%, #f8f0e0 100%);
+            z-index: 1;
+        }
+
+        .abstract-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 193, 7, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 40%, rgba(255, 215, 0, 0.05) 50%, transparent 60%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out;
+            padding: 0 60px;
+            max-width: 100%;
+        }
+
+        .logo {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #d4af37;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideInRight 1s ease-out 0.5s both;
+            z-index: 10;
+        }
+
+        .year-badge {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #d4af37;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 20px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideInLeft 1s ease-out 0.5s both;
+            z-index: 10;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-out 0.3s both;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #7f8c8d;
+            font-weight: 400;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        /* 核心信息区 */
+        .core-info {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .info-card {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 50px;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .time-info, .location-info {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 300px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .time-info:hover, .location-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-right: 20px;
+        }
+
+        .text h3 {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .text p {
+            font-size: 1rem;
+            color: #6c757d;
+        }
+
+        .invitation-text {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .invitation-text p {
+            font-size: 1.3rem;
+            color: #856404;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* 公司简介区 */
+        .company-intro {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #fff;
+        }
+
+        .company-intro h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .company-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .company-text {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+
+        .company-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ecf0f1;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .company-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            font-size: 1.3rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            color: #bdc3c7;
+            line-height: 1.6;
+        }
+
+        /* 活动亮点区 */
+        .highlights {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .highlights h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 60px;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .highlight-item {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .highlight-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .highlight-item h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .highlight-item p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        /* 活动流程概览 */
+        .schedule {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .schedule h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 60px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4c1 100%);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) .content {
+            margin-left: 60px;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(even) .content {
+            margin-right: 60px;
+            text-align: right;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: #d4af37;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
+        .time {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            background: #d4af37;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .content {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .content h3 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .content p {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        /* 行动引导区 */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4c1 100%);
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            background: #fff;
+            color: #d4af37;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+            background: #f8f9fa;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* 公司参观邀请区 */
+        .visit-invitation {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .visit-content h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 60px;
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .visit-item {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .visit-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .visit-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .visit-item h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .visit-item p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        .visit-cta {
+            text-align: center;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .visit-text {
+            font-size: 1.3rem;
+            color: #856404;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .visit-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .visit-detail {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .detail-value {
+            color: #6c757d;
+        }
+
+        /* 底部信息区 */
+        footer {
+            background: #2c3e50;
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-content p {
+            color: #bdc3c7;
+            line-height: 1.6;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .info-card {
+                flex-direction: column;
+            }
+            
+            .time-info, .location-info {
+                min-width: auto;
+            }
+            
+            .company-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .company-text p {
+                font-size: 1.1rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item::before {
+                left: 20px;
+            }
+            
+            .timeline-item .content {
+                margin-left: 60px !important;
+                text-align: left !important;
+            }
+            
+            .time {
+                left: 20px;
+                transform: none;
+            }
+            
+            .logo, .year-badge {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                bottom: auto;
+                left: auto;
+                margin: 0;
+                display: block;
+                font-size: 14px;
+                padding: 6px 12px;
+            }
+            
+            .year-badge {
+                top: auto;
+                bottom: 20px;
+                left: 20px;
+                right: auto;
+                font-size: 16px;
+                padding: 8px 12px;
+            }
+            
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .banner {
+                height: 80vh;
+            }
+            
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部 Banner 区 -->
+    <header class="banner">
+        <div class="banner-bg">
+            <div class="abstract-lines"></div>
+        </div>
+        <div class="banner-content">
+            <div class="logo">普迦笛控股</div>
+            <div class="year-badge">2025</div>
+            <h1 class="main-title">缘聚普迦笛，共享未来路</h1>
+            <p class="subtitle">跨行业资源交流会・诚邀您共襄盛举</p>
+        </div>
+    </header>
+
+    <!-- 核心信息区 -->
+    <section class="core-info">
+        <div class="container">
+            <div class="info-card">
+                <div class="time-info">
+                    <div class="icon">📅</div>
+                    <div class="text">
+                        <h3>时间</h3>
+                        <p>2025 年 9 月 10 日 14:00-16:30</p>
+                    </div>
+                </div>
+                <div class="location-info">
+                    <div class="icon">📍</div>
+                    <div class="text">
+                        <h3>地点</h3>
+                        <p>重庆市渝北区财富中心 FFC 501 室</p>
+                    </div>
+                </div>
+            </div>
+            <div class="invitation-text">
+                <p>"打破行业壁垒，共探资源融合新机遇 —— 期待与您携手，共享未来之路"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 公司简介区 -->
+    <section class="company-intro">
+        <div class="container">
+            <h2>关于我们</h2>
+            <div class="company-content">
+                <div class="company-text">
+                    <p>普迦笛是香港家族办公室，团队由律师、会计师、资深金融界别人士、移民及教育服务等专业人士所组成；专为超高净值家族提供财富管理和家族服务的私人机构，负责参与执行家族的中长远发展规划、提供关于家族重要决策和冲突解决的框架和机制、以及监督管理家族各项投资；解决家族的业务及融资需求；</p>
+                    <p>目标是促进家族发展、和谐融洽、延续传承。</p>
+                </div>
+                <div class="company-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">💼</div>
+                        <h3>财富管理</h3>
+                        <p>专业的家族财富管理与传承规划服务</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌍</div>
+                        <h3>海外服务</h3>
+                        <p>企业出海合规与海外教育居留规划</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💰</div>
+                        <h3>投资管理</h3>
+                        <p>多元化投资组合与资产管理服务</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🏦</div>
+                        <h3>金融服务</h3>
+                        <p>企业金融、移民金融与数字金融解决方案</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 活动亮点区 -->
+    <section class="highlights">
+        <div class="container">
+            <h2>活动亮点</h2>
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <div class="highlight-icon">🔄</div>
+                    <h3>资源共享</h3>
+                    <p>跨行业资源流动与整合，打破信息壁垒</p>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🤝</div>
+                    <h3>合作平台</h3>
+                    <p>结识多领域伙伴，发掘潜在合作机会</p>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🌟</div>
+                    <h3>实力展示</h3>
+                    <p>普迦笛控股业务全景与成功案例分享</p>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🎉</div>
+                    <h3>轻松互动</h3>
+                    <p>自由交流 + 冷餐茶点，氛围愉悦高效</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 活动流程概览 -->
+    <section class="schedule">
+        <div class="container">
+            <h2>活动流程</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time">14:00-14:30</div>
+                    <div class="content">
+                        <h3>签到欢迎</h3>
+                        <p>伴手礼赠送·温馨接待</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">14:30-14:35</div>
+                    <div class="content">
+                        <h3>主题开场</h3>
+                        <p>主持人介绍活动核心价值</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">14:35-15:15</div>
+                    <div class="content">
+                        <h3>业务与案例分享</h3>
+                        <p>普迦笛实力展示+嘉宾案例解析</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">15:15-15:45</div>
+                    <div class="content">
+                        <h3>嘉宾互动</h3>
+                        <p>自我介绍·经验交流·合作展望</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">15:45-16:30</div>
+                    <div class="content">
+                        <h3>合影与自由交流</h3>
+                        <p>冷餐相伴·资源对接</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 公司参观邀请区 -->
+    <section class="visit-invitation">
+        <div class="container">
+            <div class="visit-content">
+                <h2>诚挚邀请您莅临参观</h2>
+                <div class="visit-grid">
+                    <div class="visit-item">
+                        <div class="visit-icon">🏢</div>
+                        <h3>现代化办公环境</h3>
+                        <p>体验我们先进的办公设施和舒适的工作环境，感受普迦笛控股的专业氛围</p>
+                    </div>
+                    <div class="visit-item">
+                        <div class="visit-icon">🤝</div>
+                        <h3>深度交流机会</h3>
+                        <p>与我们的专业团队面对面交流，深入了解业务模式和发展战略</p>
+                    </div>
+                    <div class="visit-item">
+                        <div class="visit-icon">💼</div>
+                        <h3>业务展示</h3>
+                        <p>实地了解我们的核心业务、技术实力和成功案例</p>
+                    </div>
+                </div>
+                <div class="visit-cta">
+                    <p class="visit-text">"诚邀您拨冗莅临，共同探讨合作机遇，携手共创美好未来"</p>
+                    <div class="visit-info">
+                        <div class="visit-detail">
+                            <span class="detail-label">📍 参观地址：</span>
+                            <span class="detail-value">重庆市渝北区财富中心 FFC 5楼</span>
+                        </div>
+                        <div class="visit-detail">
+                            <span class="detail-label">📞 预约电话：</span>
+                            <span class="detail-value">400-888-8888</span>
+                        </div>
+                        <div class="visit-detail">
+                            <span class="detail-label">📧 预约邮箱：</span>
+                            <span class="detail-value">visit@pujadi.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部信息区 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="organizer">
+                    <h3>主办方</h3>
+                    <p>普迦笛控股</p>
+                </div>
+                <div class="contact">
+                    <h3>联系方式</h3>
+                    <p>电话：400-888-8888</p>
+                    <p>邮箱：event@pujadi.com</p>
+                </div>
+                <div class="copyright">
+                    <p>©2025 普迦笛控股 保留所有权利</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化滚动动画
+            initScrollAnimations();
+            
+            // 初始化时间轴动画
+            initTimelineAnimations();
+            
+            // 添加平滑滚动效果
+            addSmoothScrolling();
+            
+            // 添加滚动进度条
+            addScrollProgress();
+            
+            // 添加返回顶部按钮
+            addBackToTop();
+        });
+
+        // 滚动动画初始化
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // 观察需要动画的元素
+            const animatedElements = document.querySelectorAll('.highlight-item, .info-card, .invitation-text, .visit-item, .feature-item, .company-text');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+
+        // 时间轴动画初始化
+        function initTimelineAnimations() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            const timelineObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.3,
+                rootMargin: '0px 0px -100px 0px'
+            });
+
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+        }
+
+        // 添加平滑滚动效果
+        function addSmoothScrolling() {
+            // 为所有内部链接添加平滑滚动
+            const internalLinks = document.querySelectorAll('a[href^="#"]');
+            internalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // 报名功能
+        function register() {
+            // 创建报名弹窗
+            const modal = document.createElement('div');
+            modal.className = 'registration-modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>活动报名</h3>
+                        <button class="close-btn" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="registrationForm">
+                            <div class="form-group">
+                                <label for="name">姓名 *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">公司/机构</label>
+                                <input type="text" id="company" name="company">
+                            </div>
+                            <div class="form-group">
+                                <label for="position">职位</label>
+                                <input type="text" id="position" name="position">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">联系电话 *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">邮箱地址 *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="industry">所属行业</label>
+                                <select id="industry" name="industry">
+                                    <option value="">请选择行业</option>
+                                    <option value="technology">科技/互联网</option>
+                                    <option value="finance">金融/投资</option>
+                                    <option value="manufacturing">制造业</option>
+                                    <option value="service">服务业</option>
+                                    <option value="education">教育</option>
+                                    <option value="healthcare">医疗健康</option>
+                                    <option value="other">其他</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="expectation">参会期望</label>
+                                <textarea id="expectation" name="expectation" rows="3" placeholder="请简要描述您对此次活动的期望或关注点..."></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="submit-btn">提交报名</button>
+                                <button type="button" class="cancel-btn" onclick="closeModal()">取消</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            // 添加弹窗样式
+            const style = document.createElement('style');
+            style.textContent = `
+                .registration-modal {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 1000;
+                    animation: fadeIn 0.3s ease;
+                }
+                
+                .modal-content {
+                    background: white;
+                    border-radius: 15px;
+                    max-width: 500px;
+                    width: 90%;
+                    max-height: 90vh;
+                    overflow-y: auto;
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                    animation: slideInUp 0.3s ease;
+                }
+                
+                .modal-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px 30px;
+                    border-bottom: 1px solid #eee;
+                }
+                
+                .modal-header h3 {
+                    margin: 0;
+                    color: #2c3e50;
+                }
+                
+                .close-btn {
+                    background: none;
+                    border: none;
+                    font-size: 24px;
+                    cursor: pointer;
+                    color: #999;
+                    padding: 0;
+                    width: 30px;
+                    height: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                
+                .close-btn:hover {
+                    color: #333;
+                }
+                
+                .modal-body {
+                    padding: 30px;
+                }
+                
+                .form-group {
+                    margin-bottom: 20px;
+                }
+                
+                .form-group label {
+                    display: block;
+                    margin-bottom: 8px;
+                    color: #2c3e50;
+                    font-weight: 500;
+                }
+                
+                .form-group input,
+                .form-group select,
+                .form-group textarea {
+                    width: 100%;
+                    padding: 12px;
+                    border: 2px solid #e9ecef;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    transition: border-color 0.3s ease;
+                }
+                
+                .form-group input:focus,
+                .form-group select:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: #d4af37;
+                }
+                
+                .form-actions {
+                    display: flex;
+                    gap: 15px;
+                    margin-top: 30px;
+                }
+                
+                .submit-btn,
+                .cancel-btn {
+                    flex: 1;
+                    padding: 12px 24px;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                }
+                
+                .submit-btn {
+                    background: #d4af37;
+                    color: white;
+                }
+                
+                .submit-btn:hover {
+                    background: #c19b2e;
+                    transform: translateY(-2px);
+                }
+                
+                .cancel-btn {
+                    background: #6c757d;
+                    color: white;
+                }
+                
+                .cancel-btn:hover {
+                    background: #5a6268;
+                }
+                
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                
+                @keyframes slideInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(30px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                
+                @media (max-width: 768px) {
+                    .modal-content {
+                        width: 95%;
+                        margin: 20px;
+                    }
+                    
+                    .modal-body {
+                        padding: 20px;
+                    }
+                    
+                    .form-actions {
+                        flex-direction: column;
+                    }
+                }
+            `;
+            
+            document.head.appendChild(style);
+            document.body.appendChild(modal);
+
+            // 表单提交处理
+            document.getElementById('registrationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 获取表单数据
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                // 这里可以添加表单验证逻辑
+                if (!data.name || !data.phone || !data.email) {
+                    alert('请填写必填项');
+                    return;
+                }
+                
+                // 模拟提交成功
+                showSuccessMessage();
+            });
+
+            // 点击背景关闭弹窗
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            const modal = document.querySelector('.registration-modal');
+            if (modal) {
+                modal.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    modal.remove();
+                }, 300);
+            }
+        }
+
+        // 显示成功消息
+        function showSuccessMessage() {
+            const modal = document.querySelector('.modal-content');
+            modal.innerHTML = `
+                <div class="success-message">
+                    <div class="success-icon">✓</div>
+                    <h3>报名成功！</h3>
+                    <p>感谢您的报名，我们将在活动前通过邮件和短信通知您具体安排。</p>
+                    <button onclick="closeModal()" class="success-btn">确定</button>
+                </div>
+            `;
+            
+            // 添加成功消息样式
+            const style = document.createElement('style');
+            style.textContent = `
+                .success-message {
+                    text-align: center;
+                    padding: 40px 30px;
+                }
+                
+                .success-icon {
+                    font-size: 60px;
+                    color: #28a745;
+                    margin-bottom: 20px;
+                }
+                
+                .success-message h3 {
+                    color: #2c3e50;
+                    margin-bottom: 15px;
+                }
+                
+                .success-message p {
+                    color: #6c757d;
+                    line-height: 1.6;
+                    margin-bottom: 30px;
+                }
+                
+                .success-btn {
+                    background: #28a745;
+                    color: white;
+                    border: none;
+                    padding: 12px 30px;
+                    border-radius: 8px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: background 0.3s ease;
+                }
+                
+                .success-btn:hover {
+                    background: #218838;
+                }
+                
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+            `;
+            
+            document.head.appendChild(style);
+        }
+
+        // 添加页面滚动进度指示器
+        function addScrollProgress() {
+            const progressBar = document.createElement('div');
+            progressBar.className = 'scroll-progress';
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 0%;
+                height: 3px;
+                background: linear-gradient(90deg, #d4af37, #f4e4c1);
+                z-index: 1001;
+                transition: width 0.1s ease;
+            `;
+            
+            document.body.appendChild(progressBar);
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+                progressBar.style.width = scrollPercent + '%';
+            });
+        }
+
+        // 添加返回顶部按钮
+        function addBackToTop() {
+            const backToTop = document.createElement('button');
+            backToTop.className = 'back-to-top';
+            backToTop.innerHTML = '↑';
+            backToTop.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 50px;
+                height: 50px;
+                background: #d4af37;
+                color: white;
+                border: none;
+                border-radius: 50%;
+                font-size: 20px;
+                cursor: pointer;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                transition: all 0.3s ease;
+                opacity: 0;
+                visibility: hidden;
+                z-index: 1000;
+            `;
+            
+            document.body.appendChild(backToTop);
+            
+            // 滚动时显示/隐藏按钮
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTop.style.opacity = '1';
+                    backToTop.style.visibility = 'visible';
+                } else {
+                    backToTop.style.opacity = '0';
+                    backToTop.style.visibility = 'hidden';
+                }
+            });
+            
+            // 点击返回顶部
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 悬停效果
+            backToTop.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+                this.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.3)';
+            });
+            
+            backToTop.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+            });
+        }
+    </script>
+</body>
+</html>
