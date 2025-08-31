@@ -34,6 +34,18 @@ public class WeddingGuestMessage {
     private String content;
 
     /**
+     * 留言昵称
+     */
+    @TableField(value = "nick_name")
+    private String nickName;
+
+    /**
+     * 留言头像
+     */
+    @TableField(value = "avatar_url")
+    private String avatarUrl;
+
+    /**
      * 提交时间
      */
     @TableField(value = "submit_time")
