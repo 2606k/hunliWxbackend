@@ -62,4 +62,14 @@ public class WeddingPhotoController {
                 .eq(WeddingPhoto::getStoryId, storyId)
                 .list());
     }
+
+    /**
+     * 删除照片
+     */
+    @DeleteMapping("/{id}")
+    public R<Void> deleteStory(@PathVariable Long id) {
+        return photoService.removeById(id)
+                ? R.ok(null)
+                : R.error("删除失败");
+    }
 }

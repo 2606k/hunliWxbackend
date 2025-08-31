@@ -5,8 +5,8 @@ spring:
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://106.54.41.143:3306/wx?userUnicode=true&useSSL=false&characterEncoding=utf8
-    password: 199923gp
+    url: jdbc:mysql://124.222.172.221:3306/marry?userUnicode=true&useSSL=false&characterEncoding=utf8
+    password: kai2606110123
     username: root
     hikari:
       pool-name: DateHikariCP
@@ -34,7 +34,7 @@ mybatis-plus:
 
 gp:
   minio:
-    endpointUrl: http://106.54.41.143:9000
-    accessKey: NEvBlLiLXEOH0vTn
-    secreKey: 1qlHhMKT56Dbf7PjNk4I6cm7On3lOHDx
-    bucketName: spotify
+    endpointUrl: http://124.222.172.221:9000
+    accessKey: 2AyrlhH3xJa8McdX4Gqh
+    secreKey: BqXqVYiHt3std78ZJL76wA36cjduf3JiyHbuk2Pc
+    bucketName: marry

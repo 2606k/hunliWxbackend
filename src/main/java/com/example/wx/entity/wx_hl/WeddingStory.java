@@ -40,6 +40,12 @@ public class WeddingStory {
     private String content;
 
     /**
+     * 性别
+     */
+    @TableField(value = "gender")
+    private Integer gender;
+
+    /**
      * 创建时间
      */
     @TableField(value = "create_time")
